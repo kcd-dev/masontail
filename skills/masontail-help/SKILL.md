@@ -29,6 +29,9 @@ Level sticks until changed or session end.
 | **masontail-review** | `/masontail-review` | Over-engineering review: `L42: yagni: factory, one product. Inline.` |
 | **masontail-help** | `/masontail-help` | This card. |
 
+Codex uses `@masontail`, `@masontail-review`, and `@masontail-help`; Claude Code
+uses the slash-command forms above.
+
 ## Deactivate
 
 Say "stop masontail" or "normal mode". Resume anytime with `/masontail`.

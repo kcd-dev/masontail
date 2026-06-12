@@ -56,14 +56,29 @@ Lazy, not negligent: trust-boundary validation, data-loss handling, security, an
 
 The most effort masontail will ever ask of you:
 
+### Claude Code
+
 ```
 /plugin marketplace add DietrichGebert/masontail
 /plugin install masontail@masontail
 ```
 
+### Codex
+
+```bash
+codex plugin marketplace add DietrichGebert/masontail
+codex
+```
+
+Open `/plugins`, select the Masontail marketplace, and install Masontail. Then
+open `/hooks`, review and trust its two lifecycle hooks, and start a new thread.
+
 That was it. He'd be proud. He won't say it.
 
 Active every session. `/masontail-review` finds what to delete in your diff. `/masontail ultra` exists for when the codebase has wronged you personally. `/masontail-help` explains the rest.
+
+In Codex, invoke the skills as `@masontail`, `@masontail-review`, and
+`@masontail-help`. Startup and mode-change text shows the current mode.
 
 Cursor, Windsurf, Cline, Copilot, Aider: copy the matching rules file from this repo ([`.cursor/rules/`](.cursor/rules/), [`.windsurf/rules/`](.windsurf/rules/), [`.clinerules/`](.clinerules/), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`AGENTS.md`](AGENTS.md)).
 

@@ -2,12 +2,8 @@
 // masontail — UserPromptSubmit hook to track which masontail mode is active
 // Inspects user input for /masontail commands and writes mode to flag file
 
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
 const { getDefaultMode } = require('./masontail-config');
-
-const flagPath = path.join(os.homedir(), '.claude', '.masontail-active');
+const { clearMode, setMode, writeHookOutput } = require('./masontail-runtime');
 
 let input = '';
 process.stdin.on('data', chunk => { input += chunk; });
@@ -18,9 +14,9 @@ process.stdin.on('end', () => {
     const prompt = (data.prompt || '').trim().toLowerCase();
 
     // Match /masontail commands
-    if (prompt.startsWith('/masontail')) {
+    if (/^[/@$]masontail/.test(prompt)) {
       const parts = prompt.split(/\s+/);
-      const cmd = parts[0]; // /masontail, /masontail-review, /masontail:masontail, etc.
+      const cmd = parts[0].replace(/^[@$]/, '/');
       const arg = parts[1] || '';
 
       let mode = null;
@@ -36,16 +32,22 @@ process.stdin.on('end', () => {
       }
 
       if (mode && mode !== 'off') {
-        fs.mkdirSync(path.dirname(flagPath), { recursive: true });
-        fs.writeFileSync(flagPath, mode);
+        setMode(mode);
+        writeHookOutput(
+          'UserPromptSubmit',
+          mode,
+          'MASONTail MODE CHANGED — level: ' + mode,
+        );
       } else if (mode === 'off') {
-        try { fs.unlinkSync(flagPath); } catch (e) {}
+        clearMode();
+        writeHookOutput('UserPromptSubmit', 'off', 'MASONTail MODE OFF');
       }
     }
 
     // Detect deactivation
     if (/\b(stop masontail|normal mode)\b/i.test(prompt)) {
-      try { fs.unlinkSync(flagPath); } catch (e) {}
+      clearMode();
+      writeHookOutput('UserPromptSubmit', 'off', 'MASONTail MODE OFF');
     }
   } catch (e) {
     // Silent fail
