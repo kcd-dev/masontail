@@ -73,6 +73,12 @@ codex
 Open `/plugins`, select the Masontail marketplace, and install Masontail. Then
 open `/hooks`, review and trust its two lifecycle hooks, and start a new thread.
 
+### Pi agent harness
+
+```
+pi install git:github.com/DietrichGebert/masontail
+```
+
 That was it. He'd be proud. He won't say it.
 
 Active every session. `/masontail-review` finds what to delete in your diff. `/masontail ultra` exists for when the codebase has wronged you personally. `/masontail-help` explains the rest.
