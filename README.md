@@ -54,9 +54,16 @@ Full before/after in [examples/](examples/).
 
 ## Install
 
-The skill is one file: [`skills/masontail/SKILL.md`](skills/masontail/SKILL.md). Everything below its frontmatter is plain prompt text — it works in any agent that reads rules.
+**Claude Code — plugin (full integration)**
 
-**Claude Code**
+```
+/plugin marketplace add DietrichGebert/masontail
+/plugin install masontail@masontail
+```
+
+Auto-activation every session, `/masontail` levels, `/masontail-review`, `/masontail-help`, `[MASONTail]` statusline badge. Restart Claude Code after install.
+
+**Claude Code — skill only**
 
 ```bash
 git clone https://github.com/DietrichGebert/masontail.git
@@ -64,13 +71,49 @@ cp -r masontail/skills/masontail ~/.claude/skills/   # personal, all projects
 # or: cp -r masontail/skills/masontail .claude/skills/   # this project only
 ```
 
-**Cursor** — save the SKILL.md body as `.cursor/rules/masontail.mdc`, or paste it into *Settings → Rules for AI*.
+**Cursor** — copy [`.cursor/rules/masontail.mdc`](.cursor/rules/masontail.mdc) into your project.
 
-**Windsurf** — save it as `.windsurf/rules/masontail.md`, or add it to your global rules.
+**Windsurf** — copy [`.windsurf/rules/masontail.md`](.windsurf/rules/masontail.md).
 
-**Cline** — save it as `.clinerules/masontail.md`.
+**Cline** — copy [`.clinerules/masontail.md`](.clinerules/masontail.md).
 
-**Aider** — save it as `MASONTail.md` and start with `aider --read MASONTail.md`.
+**Aider** — `aider --read AGENTS.md` with [`AGENTS.md`](AGENTS.md) in the repo root.
+
+**GitHub Copilot** — copy [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
+
+## Levels
+
+| Level | Trigger | What changes |
+|---|---|---|
+| **lite** | `/masontail lite` | Builds what's asked, names the lazier alternative in one line. |
+| **full** | `/masontail` | The ladder enforced. Questions necessity, stdlib first, shortest diff. Default. |
+| **ultra** | `/masontail ultra` | YAGNI extremist. Deletion before addition. Challenges the requirement before building. |
+
+Deactivate: say "stop masontail" / "normal mode", or `/masontail off`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/masontail [lite\|full\|ultra\|off]` | Switch level |
+| `/masontail-review` | Over-engineering review — `L42: yagni: factory, one product. Inline.` |
+| `/masontail-help` | Reference card |
+
+## Configure
+
+The plugin auto-activates at `full` every session. Change the default:
+
+```bash
+export MASONTail_DEFAULT_MODE=ultra   # env var, highest priority
+```
+
+or `~/.config/masontail/config.json` (Windows: `%APPDATA%\masontail\config.json`):
+
+```json
+{ "defaultMode": "off" }
+```
+
+`off` = no auto-activation, `/masontail` still works on demand. Statusline badge (`[MASONTail]`, `[MASONTail:ULTRA]`) offers to configure itself if no statusline is set.
 
 ## Trigger Words
 
