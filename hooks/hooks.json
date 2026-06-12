@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/masontail-activate.js\"",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\hooks\\masontail-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "Loading masontail mode..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/masontail-mode-tracker.js\"",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\hooks\\masontail-mode-tracker.js\"",
+            "timeout": 5,
+            "statusMessage": "Tracking masontail mode..."
+          }
+        ]
+      }
+    ]
+  }
+}
