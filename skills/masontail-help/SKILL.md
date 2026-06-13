@@ -8,7 +8,7 @@ description: >
 
 # Masontail Help
 
-Display this reference card when invoked. One-shot — do NOT change mode,
+Display this reference card when invoked. One-shot, do NOT change mode,
 write flag files, or persist anything.
 
 ## Levels
@@ -52,7 +52,7 @@ export MASONTail_DEFAULT_MODE=ultra
 { "defaultMode": "lite" }
 ```
 
-Set `"off"` to disable auto-activation on session start — activate manually
+Set `"off"` to disable auto-activation on session start, activate manually
 with `/masontail` when wanted.
 
 Resolution: env var > config file > `full`.
