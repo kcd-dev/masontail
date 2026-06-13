@@ -10,6 +10,7 @@ to load in a given agent.
 |------|-------|-------|
 | Claude Code | `.claude-plugin/`, `commands/`, `hooks/` | Full plugin install with session activation, mode tracking, commands, and statusline support. |
 | Codex | `.codex-plugin/plugin.json`, `hooks/hooks.json`, `hooks/`, `skills/` | Plugin install with the same skills plus lifecycle hooks for activation and mode tracking. |
+| OpenCode | `.opencode/plugins/masontail.mjs`, `.opencode/command/`, `hooks/`, `skills/` | Server plugin injects the ruleset each turn via `experimental.chat.system.transform` and persists `/masontail` switches; reuses the shared instruction builder. |
 | Cursor | `.cursor/rules/masontail.mdc` | Always-on project rule. |
 | Windsurf | `.windsurf/rules/masontail.md` | Project rule. |
 | Cline | `.clinerules/masontail.md` | Project rule. |

@@ -30,7 +30,8 @@ Level sticks until changed or session end.
 | **masontail-help** | `/masontail-help` | This card. |
 
 Codex uses `@masontail`, `@masontail-review`, and `@masontail-help`; Claude Code
-uses the slash-command forms above.
+and OpenCode use the slash-command forms above (OpenCode ships `/masontail` and
+`/masontail-review`).
 
 ## Deactivate
 
