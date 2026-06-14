@@ -99,14 +99,15 @@ Run OpenCode from a checkout of this repo (the plugin reuses its `hooks/` and `s
 { "plugin": ["./.opencode/plugins/masontail.mjs"] }
 ```
 
-Injects the ruleset every turn at the active level; adds `/masontail` and `/masontail-review`. OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/off` levels.
+Injects the ruleset every turn at the active level; adds `/masontail`, `/masontail-review`, and `/masontail-audit`. OpenCode also auto-loads this repo's `AGENTS.md`, so the rules hold even without the plugin. The plugin adds the `lite/full/ultra/off` levels.
 
 That was it. He'd be proud. He won't say it.
 
-Active every session. `/masontail-review` finds what to delete in your diff. `/masontail ultra` exists for when the codebase has wronged you personally. `/masontail-help` explains the rest.
+Active every session. `/masontail-review` finds what to delete in your diff, `/masontail-audit` does the same for the whole repo. `/masontail ultra` exists for when the codebase has wronged you personally. `/masontail-help` explains the rest.
 
-In Codex, invoke the skills as `@masontail`, `@masontail-review`, and
-`@masontail-help`. Startup and mode-change text shows the current mode.
+In Codex, invoke the skills as `@masontail`, `@masontail-review`,
+`@masontail-audit`, and `@masontail-help`. Startup and mode-change text shows the
+current mode.
 
 Cursor, Windsurf, Cline, Copilot, Aider, Kiro: copy the matching rules file from this repo ([`.cursor/rules/`](.cursor/rules/), [`.windsurf/rules/`](.windsurf/rules/), [`.clinerules/`](.clinerules/), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`AGENTS.md`](AGENTS.md), [`.kiro/steering/`](.kiro/steering/)).
 

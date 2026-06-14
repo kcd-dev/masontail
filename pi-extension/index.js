@@ -114,6 +114,11 @@ export default function masontailExtension(pi) {
     handler: (_args, ctx) => sendAlias("/skill:masontail-review", "", ctx),
   });
 
+  pi.registerCommand("masontail-audit", {
+    description: "Run /skill:masontail-audit",
+    handler: (_args, ctx) => sendAlias("/skill:masontail-audit", "", ctx),
+  });
+
   pi.registerCommand("masontail-help", {
     description: "Run /skill:masontail-help",
     handler: (_args, ctx) => sendAlias("/skill:masontail-help", "", ctx),
