@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
+const { getClaudeDir } = require('./masontail-config');
 
 const isCodex = Boolean(process.env.PLUGIN_DATA);
 const statePath = isCodex
   ? path.join(process.env.PLUGIN_DATA, '.masontail-active')
-  : path.join(os.homedir(), '.claude', '.masontail-active');
+  : path.join(getClaudeDir(), '.masontail-active');
 
 function setMode(mode) {
   fs.mkdirSync(path.dirname(statePath), { recursive: true });

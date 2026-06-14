@@ -8,8 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
-const { getDefaultMode } = require('./masontail-config');
+const { getDefaultMode, getClaudeDir } = require('./masontail-config');
 const { getMasontailInstructions } = require('./masontail-instructions');
 const {
   clearMode,
@@ -18,7 +17,7 @@ const {
   writeHookOutput,
 } = require('./masontail-runtime');
 
-const claudeDir = path.join(os.homedir(), '.claude');
+const claudeDir = getClaudeDir();
 const settingsPath = path.join(claudeDir, 'settings.json');
 
 const mode = getDefaultMode();
