@@ -1,0 +1,5 @@
+---
+description: Quick reference for masontail levels, skills, and commands
+---
+
+Show the masontail quick reference. One shot, change nothing: do not switch mode, write flag files, or persist anything. Levels: /masontail lite (build what's asked, name the lazier alternative in one line), /masontail (full, the default ladder: YAGNI then stdlib then native then one line then minimum), /masontail ultra (deletion before addition, challenges the requirement before building). Commands: /masontail-review (over-engineering review of the current changes), /masontail-audit (whole-repo over-engineering audit), /masontail-debt (harvest masontail: comments into a tracked ledger), /masontail-help (this card). Deactivate with 'stop masontail', 'normal mode', or /masontail off; resume anytime with /masontail. Default mode is full; change it with the MASONTail_DEFAULT_MODE environment variable (off|lite|full|ultra) or a config file at ~/.config/masontail/config.json (Windows: %APPDATA%\masontail\config.json) with {"defaultMode": "lite"}. Resolution order: env var, then config file, then full.
