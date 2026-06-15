@@ -1,0 +1,19 @@
+name: masontail
+version: 0.1.0
+description: Lazy senior dev mode for Hermes Agent — always-on context, bundled skills, and slash commands.
+author: Dietrich Gebert and contributors
+provides_hooks:
+  - pre_llm_call
+  - pre_gateway_dispatch
+provides_commands:
+  - masontail
+  - masontail-review
+  - masontail-audit
+  - masontail-debt
+  - masontail-help
+provides_skills:
+  - masontail
+  - masontail-review
+  - masontail-audit
+  - masontail-debt
+  - masontail-help
