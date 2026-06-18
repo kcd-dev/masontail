@@ -36,5 +36,6 @@ instructions, keep its copied rule text aligned with `AGENTS.md`.
 - `skills/masontail-review/SKILL.md`: over-engineering review
 - `skills/masontail-audit/SKILL.md`: whole-repo over-engineering audit
 - `skills/masontail-debt/SKILL.md`: harvest `masontail:` shortcuts into a tracked ledger
+- `skills/masontail-gain/SKILL.md`: measured-impact scoreboard from the benchmark
 - `skills/masontail-help/SKILL.md`: quick reference
 - `AGENTS.md`: compact always-on instruction set for agents without skill support

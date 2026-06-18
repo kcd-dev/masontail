@@ -184,7 +184,7 @@ Reads `AGENTS.md` from the project root — zero setup. Copy [`AGENTS.md`](AGENT
 clawhub install masontail
 ```
 
-Installs masontail as an OpenClaw skill from ClawHub; the review, audit, debt, and help skills install the same way (`clawhub install masontail-review`, and so on). OpenClaw applies it on coding tasks and also exposes it as a `/masontail` command. Without ClawHub, copy [`.openclaw/skills/masontail`](.openclaw/skills/) into `~/.openclaw/skills/`.
+Installs masontail as an OpenClaw skill from ClawHub; the review, audit, debt, gain, and help skills install the same way (`clawhub install masontail-review`, and so on). OpenClaw applies it on coding tasks and also exposes it as a `/masontail` command. Without ClawHub, copy [`.openclaw/skills/masontail`](.openclaw/skills/) into `~/.openclaw/skills/`.
 
 That was it. He'd be proud. He won't say it.
 
@@ -210,6 +210,7 @@ Which files map to which agent: [Agent portability](docs/agent-portability.md).
 | `/masontail-review` | Review the current diff for over-engineering, hands back a delete-list. |
 | `/masontail-audit` | Audit the whole repo for over-engineering, not just the diff. |
 | `/masontail-debt` | Harvest the `masontail:` shortcuts you've deferred into a ledger, so "later" doesn't become "never". |
+| `/masontail-gain` | Show the measured impact scoreboard (less code, less cost, more speed) from the benchmark. |
 | `/masontail-help` | Quick reference for the commands above. |
 
 Commands need a skill-capable host (Claude Code, Codex, OpenCode, Gemini, pi). In Codex they're skills, invoke with `@` (`@masontail-review`). The instruction-only adapters (Cursor, Windsurf, Cline, Copilot, Kiro, Antigravity) load the always-on ruleset without the commands.

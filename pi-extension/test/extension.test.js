@@ -57,7 +57,7 @@ function withTempConfig(fn) {
 test("extension registers Masontail commands", () => {
   const { commands } = createPiHarness();
 
-  assert.deepEqual([...commands.keys()].sort(), ["masontail", "masontail-audit", "masontail-debt", "masontail-help", "masontail-review"]);
+  assert.deepEqual([...commands.keys()].sort(), ["masontail", "masontail-audit", "masontail-debt", "masontail-gain", "masontail-help", "masontail-review"]);
 });
 
 test("/masontail updates session mode and injects instructions", async () => withTempConfig(async () => {
@@ -100,12 +100,14 @@ test("skill alias commands delegate to Pi skill commands", async () => {
   await commands.get("masontail-review").handler("", ctx);
   await commands.get("masontail-audit").handler("", ctx);
   await commands.get("masontail-debt").handler("", ctx);
+  await commands.get("masontail-gain").handler("", ctx);
   await commands.get("masontail-help").handler("", ctx);
 
   assert.deepEqual(sentUserMessages.map((entry) => entry.text), [
     "/skill:masontail-review",
     "/skill:masontail-audit",
     "/skill:masontail-debt",
+    "/skill:masontail-gain",
     "/skill:masontail-help",
   ]);
 });

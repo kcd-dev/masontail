@@ -27,6 +27,7 @@ Level sticks until changed or session end.
 |-------|---------|--------------|
 | **masontail** | `/masontail` | Lazy mode itself. Simplest solution that works. |
 | **masontail-review** | `/masontail-review` | Over-engineering review: `L42: yagni: factory, one product. Inline.` |
+| **masontail-gain** | `/masontail-gain` | Measured-impact scoreboard: less code, less cost, more speed. |
 | **masontail-help** | `/masontail-help` | This card. |
 
 Codex uses `@masontail`, `@masontail-review`, and `@masontail-help`; Claude Code
