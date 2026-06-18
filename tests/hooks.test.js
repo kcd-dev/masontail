@@ -64,6 +64,23 @@ assert.equal(fs.existsSync(codexState), false);
 output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, 'MASONTail:OFF');
 
+// A request that merely mentions "normal mode" must not deactivate masontail.
+result = run('masontail-mode-tracker.js', codexEnv, JSON.stringify({ prompt: '@masontail lite' }));
+assert.equal(result.status, 0, result.stderr);
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
+
+result = run(
+  'masontail-mode-tracker.js',
+  codexEnv,
+  JSON.stringify({ prompt: 'add a normal mode toggle next to dark mode' }),
+);
+assert.equal(result.status, 0, result.stderr);
+assert.equal(
+  fs.readFileSync(codexState, 'utf8'),
+  'lite',
+  'incidental "normal mode" in a request must not turn masontail off',
+);
+
 const claudeEnv = {
   HOME: home,
   USERPROFILE: home,
