@@ -163,6 +163,7 @@ gemini extensions install https://github.com/DietrichGebert/masontail
 ```
 
 Loads the ruleset as always-on context every session and registers the `/masontail` commands; the `skills/` ship too, activated when a task needs them.
+The Gemini adapter intentionally does not ship a root `hooks/hooks.json`: Gemini auto-loads that path, while Masontail's lifecycle hooks use Claude/Codex event names.
 
 ### Antigravity CLI
 
