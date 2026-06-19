@@ -57,7 +57,7 @@ function withTempConfig(fn) {
 test("extension registers Masontail commands", () => {
   const { commands } = createPiHarness();
 
-  assert.deepEqual([...commands.keys()].sort(), ["masontail", "masontail-audit", "masontail-debt", "masontail-help", "masontail-review"]);
+  assert.deepEqual([...commands.keys()].sort(), ["masontail", "masontail-audit", "masontail-debt", "masontail-gain", "masontail-help", "masontail-review"]);
 });
 
 test("/masontail updates session mode and injects instructions", async () => withTempConfig(async () => {
@@ -100,12 +100,14 @@ test("skill alias commands delegate to Pi skill commands", async () => {
   await commands.get("masontail-review").handler("", ctx);
   await commands.get("masontail-audit").handler("", ctx);
   await commands.get("masontail-debt").handler("", ctx);
+  await commands.get("masontail-gain").handler("", ctx);
   await commands.get("masontail-help").handler("", ctx);
 
   assert.deepEqual(sentUserMessages.map((entry) => entry.text), [
     "/skill:masontail-review",
     "/skill:masontail-audit",
     "/skill:masontail-debt",
+    "/skill:masontail-gain",
     "/skill:masontail-help",
   ]);
 });
@@ -120,4 +122,16 @@ test("normal mode disables persistent instructions", async () => withTempConfig(
 
   const disabled = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
   assert.equal(disabled, undefined);
+}));
+
+test("a request mentioning normal mode stays active", async () => withTempConfig(async () => {
+  const { commands, events } = createPiHarness();
+  const ctx = createCommandContext();
+
+  await events.get("session_start")({ reason: "startup" }, ctx);
+  await commands.get("masontail").handler("ultra", ctx);
+  await events.get("input")({ text: "add a normal mode toggle next to dark mode", source: "interactive" }, ctx);
+
+  const result = await events.get("before_agent_start")({ systemPrompt: "BASE" }, ctx);
+  assert.match(result.systemPrompt, /MASONTail MODE ACTIVE/);
 }));

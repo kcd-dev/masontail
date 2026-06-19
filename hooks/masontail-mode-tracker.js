@@ -2,7 +2,7 @@
 // masontail — UserPromptSubmit hook to track which masontail mode is active
 // Inspects user input for /masontail commands and writes mode to flag file
 
-const { getDefaultMode } = require('./masontail-config');
+const { getDefaultMode, isDeactivationCommand } = require('./masontail-config');
 const { clearMode, setMode, writeHookOutput } = require('./masontail-runtime');
 
 let input = '';
@@ -45,7 +45,7 @@ process.stdin.on('end', () => {
     }
 
     // Detect deactivation
-    if (/\b(stop masontail|normal mode)\b/i.test(prompt)) {
+    if (isDeactivationCommand(prompt)) {
       clearMode();
       writeHookOutput('UserPromptSubmit', 'off', 'MASONTail MODE OFF');
     }

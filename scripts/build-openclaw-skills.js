@@ -21,6 +21,7 @@ const DESCRIPTIONS = {
   'masontail-review': 'Review a diff for over-engineering. Finds what to delete: reinvented stdlib, needless deps, speculative abstractions. One line per finding.',
   'masontail-audit': 'Audit the whole repo for over-engineering. A ranked list of what to delete, simplify, or replace with stdlib or native features.',
   'masontail-debt': 'Harvest every masontail: shortcut comment into one debt ledger, so deferrals get tracked instead of forgotten. One-shot report.',
+  'masontail-gain': 'Show masontail measured impact as a scoreboard: less code, less cost, more speed, from the benchmark medians. One-shot display.',
   'masontail-help': "Quick reference for masontail's modes, skills, and commands. One-shot display.",
 };
 

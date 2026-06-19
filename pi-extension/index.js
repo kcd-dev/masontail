@@ -7,6 +7,7 @@ const {
   normalizeMode,
   normalizeConfigMode,
   normalizePersistedMode,
+  isDeactivationCommand,
   writeDefaultMode,
 } = require("../hooks/masontail-config.js");
 const { getMasontailInstructions, filterSkillBodyForMode } = require("../hooks/masontail-instructions.js");
@@ -119,6 +120,11 @@ export default function masontailExtension(pi) {
     handler: (_args, ctx) => sendAlias("/skill:masontail-audit", "", ctx),
   });
 
+  pi.registerCommand("masontail-gain", {
+    description: "Run /skill:masontail-gain",
+    handler: (_args, ctx) => sendAlias("/skill:masontail-gain", "", ctx),
+  });
+
   pi.registerCommand("masontail-debt", {
     description: "Run /skill:masontail-debt",
     handler: (_args, ctx) => sendAlias("/skill:masontail-debt", "", ctx),
@@ -133,7 +139,7 @@ export default function masontailExtension(pi) {
     if (event?.source === "extension") return;
 
     const text = String(event?.text || "");
-    if (currentMode !== "off" && /\b(stop masontail|normal mode)\b/i.test(text)) {
+    if (currentMode !== "off" && isDeactivationCommand(text)) {
       setMode("off");
     }
   });
