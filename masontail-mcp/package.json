@@ -1,6 +1,6 @@
 {
   "name": "masontail-mcp",
-  "version": "0.1.0",
+  "version": "4.8.1",
   "description": "MCP server that serves Masontail's lazy-senior-dev instructions as a prompt and a tool.",
   "private": true,
   "type": "module",
