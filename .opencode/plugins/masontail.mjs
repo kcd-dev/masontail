@@ -7,7 +7,7 @@
 // source of truth.
 //
 // OpenCode loads this as a server plugin — add it to your opencode.json:
-//   { "plugin": ["opencode-masontail"] }
+//   { "plugin": ["@dietrichgebert/masontail"] }
 
 import { createRequire } from 'module';
 import fs from 'fs';

@@ -1,5 +1,5 @@
 {
-  "name": "opencode-masontail",
+  "name": "@dietrichgebert/masontail",
   "version": "4.8.1",
   "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
   "keywords": ["opencode-plugin", "opencode", "masontail", "pi-package", "pi", "skills"],

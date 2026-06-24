@@ -157,7 +157,7 @@ pi install git:github.com/DietrichGebert/masontail
 Add to `opencode.json`:
 
 ```json
-{ "plugin": ["opencode-masontail"] }
+{ "plugin": ["@dietrichgebert/masontail"] }
 ```
 
 Run from a checkout instead (the plugin reuses `hooks/` and `skills/`):
