@@ -1,14 +1,43 @@
 {
-  "name": "masontail",
-  "version": "0.1.0",
+  "name": "@dietrichgebert/masontail",
+  "version": "4.8.3",
   "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
-  "keywords": ["pi-package", "pi", "skills", "masontail"],
+  "keywords": ["opencode-plugin", "opencode", "masontail", "pi-package", "pi", "skills"],
   "license": "MIT",
+  "author": {
+    "name": "Dietrich Gebert",
+    "url": "https://github.com/DietrichGebert"
+  },
+  "homepage": "https://github.com/DietrichGebert/masontail",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DietrichGebert/masontail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DietrichGebert/masontail/issues"
+  },
+  "main": "./.opencode/plugins/masontail.mjs",
+  "exports": {
+    ".": "./.opencode/plugins/masontail.mjs",
+    "./plugin": "./.opencode/plugins/masontail.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "hooks/",
+    "skills/",
+    ".opencode/",
+    "pi-extension/",
+    "assets/",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.js && npm test --prefix pi-extension"
   },
   "pi": {
     "extensions": ["./pi-extension/index.js"],
     "skills": ["./skills"]
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

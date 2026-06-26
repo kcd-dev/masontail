@@ -15,6 +15,7 @@ SKILL_COMMANDS = {
     "masontail-review": "Review the current diff or provided target for over-engineering.",
     "masontail-audit": "Audit the repo for over-engineering and deletion opportunities.",
     "masontail-debt": "List every deliberate `masontail:` shortcut and its upgrade path.",
+    "masontail-gain": "Show the measured-impact scoreboard (less code, less cost, more speed).",
     "masontail-help": "Show the Masontail command reference.",
 }
 

@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const commands = ['masontail', 'masontail-review', 'masontail-audit', 'masontail-debt', 'masontail-help'];
+const commands = ['masontail', 'masontail-review', 'masontail-audit', 'masontail-debt', 'masontail-gain', 'masontail-help'];
 const skillCommands = commands.filter((name) => name !== 'masontail');
 
 const root = path.join(__dirname, '..');
@@ -70,6 +70,7 @@ print(json.dumps({'skills': ctx.skills, 'hooks': ctx.hooks, 'commands': ctx.comm
     'masontail',
     'masontail-audit',
     'masontail-debt',
+    'masontail-gain',
     'masontail-help',
     'masontail-review',
   ]);

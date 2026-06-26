@@ -16,6 +16,7 @@ Commands:
 - `/masontail-review [target]`
 - `/masontail-audit [target]`
 - `/masontail-debt`
+- `/masontail-gain`
 - `/masontail-help`
 
-Bundled skills are available as `masontail:masontail`, `masontail:masontail-review`, `masontail:masontail-audit`, `masontail:masontail-debt`, and `masontail:masontail-help`.
+Bundled skills are available as `masontail:masontail`, `masontail:masontail-review`, `masontail:masontail-audit`, `masontail:masontail-debt`, `masontail:masontail-gain`, and `masontail:masontail-help`.
