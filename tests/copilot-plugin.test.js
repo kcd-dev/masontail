@@ -13,6 +13,8 @@ const REQUIRED_COMMAND_FILES = [
   'masontail-review.toml',
   'masontail-audit.toml',
   'masontail-debt.toml',
+  'masontail-gain.toml',
+  'masontail-help.toml',
 ];
 
 function readJSON(relPath) {
