@@ -27,12 +27,14 @@ Level sticks until changed or session end.
 |-------|---------|--------------|
 | **masontail** | `/masontail` | Lazy mode itself. Simplest solution that works. |
 | **masontail-review** | `/masontail-review` | Over-engineering review: `L42: yagni: factory, one product. Inline.` |
+| **masontail-audit** | `/masontail-audit` | Whole-repo over-engineering audit: ranked list of what to delete. |
+| **masontail-debt** | `/masontail-debt` | Harvest `masontail:` shortcut comments into a tracked ledger. |
 | **masontail-gain** | `/masontail-gain` | Measured-impact scoreboard: less code, less cost, more speed. |
 | **masontail-help** | `/masontail-help` | This card. |
 
 Codex uses `@masontail`, `@masontail-review`, and `@masontail-help`; Claude Code
-and OpenCode use the slash-command forms above (OpenCode ships `/masontail` and
-`/masontail-review`).
+and OpenCode use the slash-command forms above (OpenCode ships all six as
+slash commands).
 
 ## Deactivate
 
