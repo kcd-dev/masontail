@@ -26,14 +26,26 @@ try {
   const raw = fs.readFileSync(settingsPath, 'utf8').replace(/^\uFEFF/, '');
   const settings = JSON.parse(raw);
   const cmd = settings.statusLine && settings.statusLine.command;
-  // masontail: substring-match the script name, then drop the whole statusLine
-  // key. A combined statusline (e.g. caveman+masontail) whose command contains
-  // "masontail-statusline" gets removed wholesale. Parse out only masontail's part
-  // if combined statuslines become common.
+  // Only remove the statusLine if masontail owns the whole command. If the user
+  // combined it with another statusline (e.g. caveman && masontail), deleting the
+  // key or the command field would destroy the other plugin's part, so leave it
+  // and tell them to strip masontail's segment by hand.
+  // masontail: splits on && / ; to detect other segments — good enough; a user
+  // piping statuslines together is on their own.
   if (typeof cmd === 'string' && cmd.includes('masontail-statusline')) {
-    delete settings.statusLine;
-    fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2), 'utf8');
-    console.log(`Removed masontail statusLine entry from ${settingsPath}`);
+    const others = cmd
+      .split(/&&|;/)
+      .map((s) => s.trim())
+      .filter((s) => s && !s.includes('masontail-statusline'));
+    if (others.length === 0) {
+      delete settings.statusLine;
+      fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2), 'utf8');
+      console.log(`Removed masontail statusLine entry from ${settingsPath}`);
+    } else {
+      console.log(
+        `Left your combined statusLine in ${settingsPath} untouched; remove the masontail-statusline part by hand.`,
+      );
+    }
   }
 } catch (e) {
   if (e.code !== 'ENOENT') throw e;
