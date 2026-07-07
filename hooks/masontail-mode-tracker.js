@@ -2,7 +2,7 @@
 // masontail — UserPromptSubmit hook to track which masontail mode is active
 // Inspects user input for /masontail commands and writes mode to flag file
 
-const { getDefaultMode, isDeactivationCommand } = require('./masontail-config');
+const { getDefaultMode, isDeactivationCommand, writeDefaultMode } = require('./masontail-config');
 const { clearMode, setMode, writeHookOutput } = require('./masontail-runtime');
 
 let input = '';
@@ -27,6 +27,18 @@ function finish() {
       if (cmd === '/masontail-review' || cmd === '/masontail:masontail-review') {
         mode = 'review';
       } else if (cmd === '/masontail' || cmd === '/masontail:masontail') {
+        // `/masontail default <mode>` persists the default to config (survives
+        // restarts). Plain switches stay session-scoped ("sticks until session
+        // end"), so this is the only path that writes config. review is not a
+        // valid default (#377), so only off/lite/full/ultra are accepted.
+        if (arg === 'default') {
+          const dmode = parts[2];
+          if (dmode === 'off' || dmode === 'lite' || dmode === 'full' || dmode === 'ultra') {
+            writeDefaultMode(dmode);
+            writeHookOutput('UserPromptSubmit', dmode, 'MASONTail DEFAULT SET — new sessions start in ' + dmode + '.');
+          }
+          return; // don't fall through to the session-mode switch
+        }
         if (arg === 'lite') mode = 'lite';
         else if (arg === 'full') mode = 'full';
         else if (arg === 'ultra') mode = 'ultra';
