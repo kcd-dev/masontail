@@ -1,0 +1,26 @@
+{
+  "_comment": "Reference template — copy the 'hooks' object into your .qoder/settings.json or ~/.qoder/settings.json. Replace MASONTail_DIR with the path to your masontail checkout (e.g. ~/.qoder/plugins/masontail or the npm global install path).",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node MASONTail_DIR/hooks/masontail-mode-tracker.js"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "task|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node MASONTail_DIR/hooks/masontail-subagent.js"
+          }
+        ]
+      }
+    ]
+  }
+}

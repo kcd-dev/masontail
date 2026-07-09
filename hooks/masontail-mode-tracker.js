@@ -3,7 +3,8 @@
 // Inspects user input for /masontail commands and writes mode to flag file
 
 const { getDefaultMode, isDeactivationCommand, writeDefaultMode } = require('./masontail-config');
-const { clearMode, setMode, writeHookOutput, readMode } = require('./masontail-runtime');
+const { clearMode, isQoder, readMode, setMode, writeHookOutput } = require('./masontail-runtime');
+const { getMasontailInstructions } = require('./masontail-instructions');
 
 let input = '';
 let done = false;
@@ -17,6 +18,8 @@ function finish() {
     const prompt = (data.prompt || '').trim().toLowerCase();
 
     // Match /masontail commands
+    let modeSwitched = false;
+    let deactivated = false;
     if (/^[/@$]masontail/.test(prompt)) {
       const parts = prompt.split(/\s+/);
       const cmd = parts[0].replace(/^[@$]/, '/');
@@ -60,21 +63,53 @@ function finish() {
         );
       } else if (mode && mode !== 'off') {
         setMode(mode);
-        writeHookOutput(
-          'UserPromptSubmit',
-          mode,
-          'MASONTail MODE CHANGED — level: ' + mode,
-        );
+        modeSwitched = true;
+        // masontail: Qoder needs the full ruleset every turn, so when a mode
+        // switch happens we fold the confirmation into the ruleset output
+        // below (one JSON on stdout) instead of emitting two separate writes.
+        if (!isQoder) {
+          writeHookOutput(
+            'UserPromptSubmit',
+            mode,
+            'MASONTail MODE CHANGED — level: ' + mode,
+          );
+        }
       } else if (mode === 'off') {
         clearMode();
+        deactivated = true;
         writeHookOutput('UserPromptSubmit', 'off', 'MASONTail MODE OFF');
       }
     }
 
     // Detect deactivation
-    if (isDeactivationCommand(prompt)) {
+    if (!modeSwitched && !deactivated && isDeactivationCommand(prompt)) {
       clearMode();
+      deactivated = true;
       writeHookOutput('UserPromptSubmit', 'off', 'MASONTail MODE OFF');
+    }
+
+    // Qoder has no SessionStart event, so UserPromptSubmit does double duty:
+    // activate the default mode on first prompt (if no flag exists yet), then
+    // inject the ruleset on every prompt. Claude Code/Codex do this in
+    // SessionStart via masontail-activate.js; Qoder can't, so we do it here.
+    // Skip when deactivated — user just turned masontail off.
+    if (isQoder && !deactivated) {
+      let currentMode = readMode();
+      if (!currentMode) {
+        // First prompt in session — initialize from config/env default
+        currentMode = getDefaultMode();
+        if (currentMode !== 'off') {
+          try { setMode(currentMode); } catch (e) {}
+        }
+      }
+      if (currentMode && currentMode !== 'off') {
+        // masontail: one JSON per invocation — mode-switch confirmation is
+        // folded into the ruleset header so Qoder gets both in one write.
+        const header = modeSwitched
+          ? 'MASONTail MODE CHANGED — level: ' + currentMode + '\n\n'
+          : '';
+        writeHookOutput('UserPromptSubmit', currentMode, header + getMasontailInstructions(currentMode));
+      }
     }
   } catch (e) {
     // Silent fail

@@ -21,6 +21,7 @@ const copies = [
   ['.windsurf/rules/masontail.md', text => text.trim()],
   ['.clinerules/masontail.md', text => text.trim()],
   ['.agents/rules/masontail.md', text => text.trim()],
+  ['.qoder/rules/masontail.md', text => text.trim()],
   ['.github/copilot-instructions.md', text => text.trim()],
   ['.kiro/steering/masontail.md', stripFrontmatter],
 ];
