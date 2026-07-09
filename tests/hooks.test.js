@@ -61,9 +61,10 @@ assert.equal(fs.readFileSync(codexState, 'utf8'), 'ultra');
 let output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, 'MASONTail:ULTRA');
 assert.match(
-  output.hookSpecificOutput.additionalContext,
+  output.additionalContext,
   /MASONTail MODE ACTIVE — level: ultra/,
 );
+assert.equal(output.hookSpecificOutput, undefined, 'Codex should not use hookSpecificOutput (#505)');
 
 result = run(
   'masontail-mode-tracker.js',
@@ -85,7 +86,7 @@ assert.equal(result.status, 0, result.stderr);
 assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
 output = JSON.parse(result.stdout);
 assert.match(
-  output.hookSpecificOutput.additionalContext,
+  output.additionalContext,
   /MASONTail MODE ACTIVE — level: lite/,
 );
 
@@ -229,8 +230,8 @@ result = run('masontail-subagent.js', { HOME: subHome, USERPROFILE: subHome, PLU
 assert.equal(result.status, 0, result.stderr);
 output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, 'MASONTail:FULL');
-assert.equal(output.hookSpecificOutput.hookEventName, 'SubagentStart');
-assert.match(output.hookSpecificOutput.additionalContext, /MASONTail MODE ACTIVE — level: full/);
+assert.ok(output.additionalContext, 'Codex SubagentStart should have additionalContext at top level (#505)');
+assert.match(output.additionalContext, /MASONTail MODE ACTIVE — level: full/);
 
 // SubagentStart scoping (issue #506): MASONTail_SUBAGENT_MATCHER limits the
 // injection to agent types whose name matches the regex. Unset keeps the
