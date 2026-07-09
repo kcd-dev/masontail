@@ -23,6 +23,15 @@ test("parseMasontailCommand parses modes, status, and default subcommand", () =>
   assert.deepEqual(parseMasontailCommand("default lite", "full"), { type: "set-default", mode: "lite" });
 });
 
+test("parseMasontailCommand rejects review as a default (session-only mode, #377)", () => {
+  assert.deepEqual(parseMasontailCommand("default review", "full"), { type: "invalid", reason: "invalid-default-mode" });
+});
+
+test("resolveSessionMode still honors review as a session mode (not a default)", () => {
+  const entries = [{ type: "custom", customType: "masontail-mode", data: { mode: "review" } }];
+  assert.equal(resolveSessionMode(entries, "full"), "review");
+});
+
 test("resolveSessionMode prefers latest persisted session mode", () => {
   const entries = [
     { type: "custom", customType: "masontail-mode", data: { mode: "lite" } },
