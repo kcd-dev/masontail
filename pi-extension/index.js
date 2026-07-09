@@ -73,8 +73,10 @@ export default function masontailExtension(pi) {
     const c = ctx || lastCtx;
     // masontail: hide the indicator but keep the ruleset active (#324).
     if (hideStatus) return;
-    if (!c?.ui?.setStatus || !c.ui.theme?.fg) return;
-    const theme = c.ui.theme;
+    if (!c?.ui?.setStatus) return;
+    // masontail: try/catch guards against pi-web theme proxy throwing before initTheme
+    let theme;
+    try { theme = c.ui.theme; if (!theme?.fg) return; } catch { return; }
     if (currentMode === "off") {
       c.ui.setStatus("masontail", "");
       return;
