@@ -74,7 +74,12 @@ export default async ({ client } = {}) => {
     'experimental.chat.system.transform': async (_input, output) => {
       const mode = readMode();
       if (mode === 'off') return;
-      output.system.push(getMasontailInstructions(mode));
+      const instructions = getMasontailInstructions(mode);
+      if (output.system.length > 0) {
+        output.system[output.system.length - 1] += '\n\n' + instructions;
+      } else {
+        output.system.push(instructions);
+      }
     },
 
     // Persist `/masontail <level>` so the next turn's injection follows it.
