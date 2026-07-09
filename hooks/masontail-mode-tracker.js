@@ -3,7 +3,7 @@
 // Inspects user input for /masontail commands and writes mode to flag file
 
 const { getDefaultMode, isDeactivationCommand, writeDefaultMode } = require('./masontail-config');
-const { clearMode, setMode, writeHookOutput } = require('./masontail-runtime');
+const { clearMode, setMode, writeHookOutput, readMode } = require('./masontail-runtime');
 
 let input = '';
 let done = false;
@@ -23,6 +23,7 @@ function finish() {
       const arg = parts[1] || '';
 
       let mode = null;
+      let isReportOnly = false;
 
       if (cmd === '/masontail-review' || cmd === '/masontail:masontail-review') {
         mode = 'review';
@@ -43,10 +44,21 @@ function finish() {
         else if (arg === 'full') mode = 'full';
         else if (arg === 'ultra') mode = 'ultra';
         else if (arg === 'off') mode = 'off';
-        else mode = getDefaultMode();
+        else if (arg === '') {
+          isReportOnly = true;
+          mode = readMode() || getDefaultMode();
+        } else {
+          mode = getDefaultMode();
+        }
       }
 
-      if (mode && mode !== 'off') {
+      if (isReportOnly) {
+        writeHookOutput(
+          'UserPromptSubmit',
+          mode,
+          'MASONTail MODE ACTIVE — level: ' + mode,
+        );
+      } else if (mode && mode !== 'off') {
         setMode(mode);
         writeHookOutput(
           'UserPromptSubmit',

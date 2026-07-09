@@ -72,6 +72,20 @@ assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
 output = JSON.parse(result.stdout);
 assert.equal(output.systemMessage, 'MASONTail:LITE');
 
+// Querying bare @masontail should report the active level ('lite') without resetting it to default ('ultra')
+result = run(
+  'masontail-mode-tracker.js',
+  codexEnv,
+  JSON.stringify({ prompt: '@masontail' }),
+);
+assert.equal(result.status, 0, result.stderr);
+assert.equal(fs.readFileSync(codexState, 'utf8'), 'lite');
+output = JSON.parse(result.stdout);
+assert.match(
+  output.hookSpecificOutput.additionalContext,
+  /MASONTail MODE ACTIVE — level: lite/,
+);
+
 result = run(
   'masontail-mode-tracker.js',
   codexEnv,
