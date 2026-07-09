@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const {
   DEFAULT_MODE,
+  RUNTIME_MODES,
   getDefaultMode,
   getHideStatus,
   normalizeMode,
@@ -15,6 +16,9 @@ const { getMasontailInstructions, filterSkillBodyForMode } = require("../hooks/m
 
 export { filterSkillBodyForMode };
 export const readDefaultMode = getDefaultMode;
+
+const RUNTIME_MODE_LIST = RUNTIME_MODES.join("|");
+const MASONTail_COMMAND_DESCRIPTION = `Set mode: ${RUNTIME_MODE_LIST}. Commands: status, default <mode>`;
 
 export function resolveSessionMode(entries, fallbackMode = DEFAULT_MODE) {
   const fallback = normalizePersistedMode(fallbackMode) || DEFAULT_MODE;
@@ -104,7 +108,7 @@ export default function masontailExtension(pi) {
   };
 
   pi.registerCommand("masontail", {
-    description: "Set or report Masontail mode",
+    description: MASONTail_COMMAND_DESCRIPTION,
     handler: async (args, ctx) => {
       const parsed = parseMasontailCommand(args, configuredDefaultMode);
 
